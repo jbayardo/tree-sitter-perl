@@ -69,8 +69,11 @@ is respectively less than, matching, or greater than the array member.
  * have to make lim 3, then halve, obtaining 1, so that we will only
  * look at item 3.
  */
-void *bsearch(const void *key, const void *base0, size_t nmemb, size_t size,
-              int (*compar)(const void *, const void *)) {
+/* NOTE: renamed from `bsearch` and declared `static`. On MSVC/UCRT the CRT's
+ * own `bsearch` is a dllimport builtin, so defining a symbol named `bsearch`
+ * fails to compile (C2491) or collides at link time (LNK2005). */
+static void *tsp_bsearch(const void *key, const void *base0, size_t nmemb,
+              size_t size, int (*compar)(const void *, const void *)) {
   const char *base = (const char *)base0;
   int lim, cmp;
   const void *p;
